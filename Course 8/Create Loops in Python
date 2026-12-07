@@ -1,0 +1,214 @@
+# Activity: Create Loops in Python
+
+**Program:** Google Cybersecurity Certificate — Course 7: *Automate Cybersecurity Tasks with Python*  
+**Topic:** Iterative Statements (`for` Loops, `while` Loops, Conditionals, and `break`)  
+**Language:** Python 3 (Jupyter Notebook)  
+
+---
+
+## Project Overview
+In cybersecurity and IT operations, analysts regularly automate repetitive tasks such as monitoring network connection retries, auditing login IP addresses against allow lists, and generating sequential user identifiers. This lab demonstrates how to implement `for` and `while` loops in Python, combine them with conditional logic (`if`/`else`), and control loop execution using `break`.
+
+---
+
+## Complete Lab Walkthrough & Code
+
+### Task 1: Fixed `for` Loop with `range()`
+**Goal:** Display `"Connection could not be established."` three times using a `for` loop, `range()`, and loop variable `i`.
+
+```python
+for i in range(3):
+    print("Connection could not be established.")
+```
+
+**Output:**
+```text
+Connection could not be established.
+Connection could not be established.
+Connection could not be established.
+```
+
+---
+
+### Task 2: Dynamic `for` Loop Using a Variable
+**Goal:** Store the number of attempts in `connection_attempts` and pass it into `range()`.
+
+```python
+connection_attempts = 5
+
+for i in range(connection_attempts):
+    print("Connection could not be established.")
+```
+
+**Output:**
+```text
+Connection could not be established.
+Connection could not be established.
+Connection could not be established.
+Connection could not be established.
+Connection could not be established.
+```
+
+---
+
+### Task 3: Rebuilding Retry Logic with a `while` Loop
+**Goal:** Initialize `connection_attempts = 0` and print the message until `connection_attempts` reaches `3`.
+
+```python
+connection_attempts = 0
+
+while connection_attempts < 3:
+    print("Connection could not be established.")
+    connection_attempts = connection_attempts + 1
+```
+
+**Output:**
+```text
+Connection could not be established.
+Connection could not be established.
+Connection could not be established.
+```
+
+---
+
+### Question 1: `for` Loop vs. `while` Loop
+**Prompt:** *What is the difference between the `for` loop and the `while` loop in the previous tasks?*
+
+**Answer:**
+> The `for` loop automatically tracks iterations using `range()` and stops after a set number of cycles. In contrast, the `while` loop requires manually initializing a counter variable (`connection_attempts = 0`), defining a stopping condition (`connection_attempts < 3`), and incrementing the counter inside the loop so it does not run infinitely.
+
+---
+
+### Task 4: Iterating Over a List of IP Addresses
+**Goal:** Loop through `ip_addresses` and display each IP address one at a time.
+
+```python
+ip_addresses = [
+    "192.168.142.245", "192.168.109.50", "192.168.86.232",
+    "192.168.131.147", "192.168.205.12", "192.168.200.48"
+]
+
+for i in ip_addresses:
+    print(i)
+```
+
+**Output:**
+```text
+192.168.142.245
+192.168.109.50
+192.168.86.232
+192.168.131.147
+192.168.205.12
+192.168.200.48
+```
+
+---
+
+### Task 5: Auditing IP Addresses Against an Allow List
+**Goal:** Check each IP address against `allow_list` and print whether it is allowed or not allowed.
+
+```python
+allow_list = ["192.168.243.140", "192.168.205.12", "192.168.151.162", "192.168.178.71", 
+              "192.168.86.232", "192.168.3.24", "192.168.170.243", "192.168.119.173"]
+
+ip_addresses = ["192.168.142.245", "192.168.109.50", "192.168.86.232", "192.168.131.147",
+                "192.168.205.12", "192.168.200.48"]
+
+for i in ip_addresses:
+    if i in allow_list:
+        print("IP address is allowed")
+    else:
+        print("IP address is not allowed")
+```
+
+**Output:**
+```text
+IP address is not allowed
+IP address is not allowed
+IP address is allowed
+IP address is not allowed
+IP address is allowed
+IP address is not allowed
+```
+
+---
+
+### Task 6: Halting Execution on Unauthorized Activity (`break`)
+**Goal:** Display a security investigation warning and immediately exit the loop using `break` when the first non-allowed IP address is found.
+
+```python
+for i in ip_addresses:
+    if i in allow_list:
+        print("IP address is allowed")
+    else:
+        print("IP address is not allowed. Further investigation of login activity required")
+        break
+```
+
+**Output:**
+```text
+IP address is not allowed. Further investigation of login activity required
+```
+
+---
+
+### Task 7: Generating Sequential Employee IDs (`while` Loop)
+**Goal:** Generate unique employee IDs starting at `5000` up to `5150` in increments of `5`.
+
+```python
+i = 5000
+
+while i <= 5150:
+    print(i)
+    i = i + 5
+```
+
+**Output:**
+```text
+5000
+5005
+5010
+...
+5145
+5150
+```
+
+---
+
+### Task 8: Adding a Threshold Alert Inside a `while` Loop
+**Goal:** Print `"Only 10 valid employee ids remaining"` once `i` reaches `5100`, while allowing the loop to finish through `5150`.
+
+```python
+i = 5000
+
+while i <= 5150:
+    print(i)
+    if i == 5100:
+        print("Only 10 valid employee ids remaining")
+    i = i + 5
+```
+
+**Output (Excerpt around 5100):**
+```text
+5095
+5100
+Only 10 valid employee ids remaining
+5105
+...
+5150
+```
+
+---
+
+### Question 2: Placement of `print(i)` Before Conditional
+**Prompt:** *Why do you think the statement `print(i)` is written before the conditional rather than inside the conditional?*
+
+**Answer:**
+> `print(i)` is placed before the `if` statement so that every employee ID is displayed during each iteration of the loop. If `print(i)` were indented inside `if i == 5100:`, it would only print `5100` instead of outputting all generated employee IDs from `5000` to `5150`.
+
+---
+
+## Conclusion & Key Takeaways
+* **`for` Loops:** Best suited for iterating over fixed ranges (`range()`) or existing collections (`list`s).
+* **`while` Loops:** Best suited for condition-driven repetition where counters or states update dynamically—requiring proper initialization and incrementation to prevent infinite loops.
+* **Control Flow (`if`/`else` & `break`):** Combining loops with conditionals enables automated security checks, while `break` allows immediate incident escalation on the first unauthorized event.
