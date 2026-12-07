@@ -12,7 +12,7 @@ This repository contains my solutions, notes, scripts, and lab projects complete
 4. **Troubleshooting and Debugging Techniques**
 5. **Configuration Management and the Cloud**
 6. **Automating Real-World Tasks with Python**
-
+7.  **Automating cybersecurity Tasks with Python**
 ---
 
 ## 🚀 Key Skills & Tools Covered
