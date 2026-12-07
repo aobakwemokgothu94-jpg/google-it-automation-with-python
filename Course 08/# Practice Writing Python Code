@@ -1,0 +1,101 @@
+# Practice Writing Python Code
+
+## Overview
+This repository contains my completed lab activity focused on foundational Python programming within a Jupyter Notebook environment. As part of a cybersecurity workflow, this lab covers navigating interactive notebooks, writing clean documentation using Markdown and Python comments, and outputting strings to the console using the `print()` function.
+
+---
+
+## Lab Objectives
+* **Notebook Navigation:** Differentiate between Markdown cells (documentation) and Code cells (execution).
+* **Code Documentation:** Use single-line comments (`#`) to explain code intent without affecting program execution.
+* **Standard Output:** Utilize Python's built-in `print()` function to display text strings sequentially.
+
+---
+
+## Notebook Execution Previews
+
+Below is a preview of the tasks completed in the notebook alongside their exact code inputs and console outputs.
+
+### Task 1: Markdown Formatting
+**Action:** Edited a Markdown cell to render formatted text in the notebook.
+> **Rendered Output:**  
+> Hello! I am learning Python for cybersecurity.
+
+---
+
+### Task 2 & 3: Running Code & Understanding Comments
+**Code Executed (Task 2):**
+```python
+# This cell displays "Hello world!"
+print("Hello world!")
+```
+**Console Output:**
+```text
+Hello world!
+```
+
+**Code Executed (Task 3):**
+```python
+# In Python, comments do not get displayed
+# This code cell contains only comments
+```
+**Console Output:**
+```text
+(No output — Python ignores comment lines during execution)
+```
+
+---
+
+### Task 4 – 6: Writing Comments & `print()` Statements
+**Code Executed (Task 4):**
+```python
+# This cell displays "I am using Python."
+print("I am using Python.")
+```
+**Console Output:**
+```text
+I am using Python.
+```
+
+**Code Executed (Task 5):**
+```python
+print("I am a security analyst.")
+```
+**Console Output:**
+```text
+I am a security analyst.
+```
+
+**Code Executed (Task 6):**
+```python
+print("Python is useful for security!")
+```
+**Console Output:**
+```text
+Python is useful for security!
+```
+
+---
+
+### Task 7: Combining Multiple Statements
+**Code Executed:**
+```python
+print("Hello world!")
+print("I am using Python.")
+print("I am a security analyst.")
+print("Python is useful for security!")
+```
+**Console Output:**
+```text
+Hello world!
+I am using Python.
+I am a security analyst.
+Python is useful for security!
+```
+
+---
+
+## Skills & Tools Demonstrated
+* **Language:** Python 3
+* **Environment:** Jupyter Notebook
+* **Core Concepts:** Syntax structure, inline documentation (`#`), string literals, `print()` standard output.
