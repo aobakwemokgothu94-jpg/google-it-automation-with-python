@@ -1,0 +1,369 @@
+# Activity: Create more functions
+
+A security  automation Python lab notebook(`Activity_Create more functions.ipynb`) from the *Automate Cybersecurity Tasks with Python* lab series. The notebook covers using built-in functions (`sorted()` and `max()`) to inspect monthly failed login attempts and building a user-defined function (`analyze_logins()`) with parameters, ratio calculation, a `return` statement, and a conditional alert threshold.
+
+---
+
+## Lab Overview & Scenario
+
+Security analysts use both built-in and user-defined functions to spot anomalies and automate account checks:
+
+1. **Failed Login Trend Analysis (`sorted()` & `max()`)**: Sorting monthly failed login counts in ascending order and isolating the highest monthly total (`264`) to identify outlier months.
+2. **Login Ratio & Alert Automation (`analyze_logins()`)**: Expanding a function from two parameters (`username`, `current_day_logins`) to three (`average_day_logins`), computing `login_ratio`, returning the ratio to `login_analysis`, and triggering an alert when `login_analysis >= 3`.
+
+---
+
+## Notebook Walkthrough & Previews
+
+### Task 1 & Question 1 — Sorting Failed Login Attempts (`sorted()`)
+* **Code:**
+  ```python
+  # Assign `failed_login_list` to the list of the number of failed login attempts per month
+
+  failed_login_list = [119, 101, 99, 91, 92, 105, 108, 85, 88, 90, 264, 223]
+
+  # Sort `failed_login_list` in ascending numerical order and display the result
+
+  print(sorted(failed_login_list))
+Sample Console Output:
+
+Plaintext
+[85, 88, 90, 91, 92, 99, 101, 105, 108, 119, 223, 264]
+Preview Response:
+
+Sorting the list in ascending order shows that most months cluster between 85 and 119 failed login attempts, while 223 and 264 stand out as clear outliers. Those elevated totals (corresponding to November and December in the original chronological list) merit further investigation for potential brute-force or credential-stuffing activity.   
+
+Task 2 & Question 2 — Finding the Peak Monthly Total (max())   
+Code:
+
+Python
+# Assign `failed_login_list` to the list of the number of failed login attempts per month
+
+failed_login_list = [119, 101, 99, 91, 92, 105, 108, 85, 88, 90, 264, 223]
+
+# Determine the highest number of failed login attempts from `failed_login_list` and display the result
+
+print(max(failed_login_list))
+Sample Console Output:
+
+Plaintext
+264
+Preview Response:
+
+The max() function returns 264, which is the highest number of failed login attempts in the list (occurring in November, the 11th month in chronological order).
+
+Task 3 — Defining analyze_logins() with Two Parameters
+Code:
+
+Python
+# Define a function named `analyze_logins()` that takes in two parameters, `username` and `current_day_logins`
+
+def analyze_logins(username, current_day_logins):
+
+    # Display a message about how many login attempts the user has made that day
+
+    print("Current day login total for", username, "is", current_day_logins)
+Task 4 & Question 3 — Calling analyze_logins("ejones", 9)
+Code:
+
+Python
+# Define a function named `analyze_logins()` that takes in two parameters, `username` and `current_day_logins`
+
+def analyze_logins(username, current_day_logins):
+
+    # Display a message about how many login attempts the user has made that day
+
+    print("Current day login total for", username, "is", current_day_logins)
+
+# Call `analyze_logins()`
+
+analyze_logins("ejones", 9)
+Sample Console Output:
+
+Plaintext
+Current day login total for ejones is 9
+Preview Response:
+
+The function displays "Current day login total for ejones is 9". Yes, the output varies for different users and login counts because username and current_day_logins are parameters whose values are substituted whenever the function is called with different arguments.   
+
+Task 5 — Adding average_day_logins
+Code:
+
+Python
+# Define a function named `analyze_logins()` that takes in three parameters, `username`, `current_day_logins`, and `average_day_logins`
+
+def analyze_logins(username, current_day_logins, average_day_logins):
+
+    # Display a message about how many login attempts the user has made that day
+
+    print("Current day login total for", username, "is", current_day_logins)
+
+    # Display a message about average number of login attempts the user has made that day
+
+    print("Average logins per day for", username, "is", average_day_logins)
+
+# Call `analyze_logins()`
+
+analyze_logins("ejones", 9, 3)
+Sample Console Output:
+
+Plaintext
+Current day login total for ejones is 9
+Average logins per day for ejones is 3
+Task 6 & Question 4 — Calculating and Displaying login_ratio
+Code:
+
+Python
+# Define a function named `analyze_logins()` that takes in three parameters, `username`, `current_day_logins`, and `average_day_logins`
+
+def analyze_logins(username, current_day_logins, average_day_logins):
+
+    # Display a message about how many login attempts the user has made that day
+
+    print("Current day login total for", username, "is", current_day_logins)
+
+    # Display a message about average number of login attempts the user has made that day
+
+    print("Average logins per day for", username, "is", average_day_logins)
+
+    # Calculate the ratio of the logins made on the current day to the logins made on an average day, storing in a variable named `login_ratio`
+
+    login_ratio = current_day_logins / average_day_logins
+
+    # Display a message about the ratio
+
+    print(username, "logged in", login_ratio, "times as much as they do on an average day.")
+
+# Call `analyze_logins()`
+
+analyze_logins("ejones", 9, 3)
+Sample Console Output:
+
+Plaintext
+Current day login total for ejones is 9
+Average logins per day for ejones is 3
+ejones logged in 3.0 times as much as they do on an average day.
+Preview Response:
+
+This version displays three lines: the current day's login total, the user's average daily logins, and the ratio message (ejones logged in 3.0 times as much as they do on an average day.). Yes, the output varies for different users because each call can pass a different username, current_day_logins, and average_day_logins (changing both the text and the computed ratio).   
+
+Task 7 & Question 5 — Returning login_ratio into    login_analysis
+Code:
+
+Python
+# Define a function named `analyze_logins()` that takes in three parameters, `username`, `current_day_logins`, and `average_day_logins`
+
+def analyze_logins(username, current_day_logins, average_day_logins):
+
+    # Display a message about how many login attempts the user has made that day
+
+    print("Current day login total for", username, "is", current_day_logins)
+
+    # Display a message about average number of login attempts the user has made that day
+
+    print("Average logins per day for", username, "is", average_day_logins)
+
+    # Calculate the ratio of the logins made on the current day to the logins made on an average day, storing in a variable named `login_ratio`
+
+    login_ratio = current_day_logins / average_day_logins
+
+    # Return the ratio
+
+    return login_ratio
+
+# Call `analyze_logins() and store the output in a variable named `login_analysis`
+
+login_analysis = analyze_logins("ejones", 9, 3)
+
+# Display a message about the `login_analysis`
+
+print("ejones", "logged in", login_analysis, "times as much as they do on an average day.")
+Sample Console Output:
+
+Plaintext
+Current day login total for ejones is 9
+Average logins per day for ejones is 3
+ejones logged in 3.0 times as much as they do on an average day.
+Preview Response:
+
+Earlier versions only printed messages inside the function and returned None, so the calculated ratio could not be saved or reused outside the function. Adding return login_ratio sends the computed value (3.0) back to the caller so it can be stored in login_analysis and used in later statements or logic.   
+
+Task 8 — Conditional Alert Based on    login_analysis >= 3
+Code:
+
+Python
+# Define a function named `analyze_logins()` that takes in three parameters, `username`, `current_day_logins`, and `average_day_logins`
+
+def analyze_logins(username, current_day_logins, average_day_logins):
+
+    # Display a message about how many login attempts the user has made that day
+
+    print("Current day login total for", username, "is", current_day_logins)
+
+    # Display a message about average number of login attempts the user has made that day
+
+    print("Average logins per day for", username, "is", average_day_logins)
+
+    # Calculate the ratio of the logins made on the current day to the logins made on an average day, storing in a variable named `login_ratio`
+
+    login_ratio = current_day_logins / average_day_logins
+
+    # Return the ratio
+
+    return login_ratio
+
+# Call `analyze_logins() and store the output in a variable named `login_analysis`
+
+login_analysis = analyze_logins("ejones", 9, 3)
+
+# Conditional statement that displays an alert about the login activity if it's more than normal
+
+if login_analysis >= 3:
+    print("Alert! This account has more login activity than normal.")
+Sample Console Output:
+
+Plaintext
+Current day login total for ejones is 9
+Average logins per day for ejones is 3
+Alert! This account has more login activity than normal.
+Conclusion
+Preview Response:
+
+Built-in functions like sorted() and max() help quickly spot outliers and peak activity in security data, while user-defined functions with parameters make checks adaptable across different accounts and thresholds. Using a return statement lets functions pass computed results back to the main script so conditional statements can automate alerts when activity crosses a risk threshold.   
+
+How to Run
+Open Activity_Create more functions.ipynb in Jupyter Notebook or the lab environment.
+
+Select the Python 3 kernel.
+
+Run each code cell sequentially from Task 1 through Task 8.
+
+
+---
+
+## Enclosed Lab Preview
+
+```text
+================================================================================
+LAB PREVIEW: Activity: Create more functions
+Notebook: Activity_Create more functions.ipynb | Kernel: Python 3
+================================================================================
+
+[TASK 1 & QUESTION 1]
+Code:
+  failed_login_list = [119, 101, 99, 91, 92, 105, 108, 85, 88, 90, 264, 223]
+  print(sorted(failed_login_list))
+Output:
+  [85, 88, 90, 91, 92, 99, 101, 105, 108, 119, 223, 264]
+Response:
+  Sorting the list in ascending order shows that most months cluster between
+  85 and 119 failed login attempts, while 223 and 264 stand out as clear
+  outliers. Those elevated totals (corresponding to November and December in the
+  original chronological list) merit further investigation for potential
+  brute-force or credential-stuffing activity.
+
+[TASK 2 & QUESTION 2]
+Code:
+  failed_login_list = [119, 101, 99, 91, 92, 105, 108, 85, 88, 90, 264, 223]
+  print(max(failed_login_list))
+Output:
+  264
+Response:
+  The max() function returns 264, which is the highest number of failed login
+  attempts in the list (occurring in November).
+
+[TASK 3]
+Code:
+  def analyze_logins(username, current_day_logins):
+      print("Current day login total for", username, "is", current_day_logins)
+
+[TASK 4 & QUESTION 3]
+Code:
+  def analyze_logins(username, current_day_logins):
+      print("Current day login total for", username, "is", current_day_logins)
+
+  analyze_logins("ejones", 9)
+Output:
+  Current day login total for ejones is 9
+Response:
+  The function displays "Current day login total for ejones is 9". Yes, the
+  output varies for different users and login counts because username and
+  current_day_logins are parameters whose values are substituted whenever the
+  function is called with different arguments.
+
+[TASK 5]
+Code:
+  def analyze_logins(username, current_day_logins, average_day_logins):
+      print("Current day login total for", username, "is", current_day_logins)
+      print("Average logins per day for", username, "is", average_day_logins)
+
+  analyze_logins("ejones", 9, 3)
+Output:
+  Current day login total for ejones is 9
+  Average logins per day for ejones is 3
+
+[TASK 6 & QUESTION 4]
+Code:
+  def analyze_logins(username, current_day_logins, average_day_logins):
+      print("Current day login total for", username, "is", current_day_logins)
+      print("Average logins per day for", username, "is", average_day_logins)
+      login_ratio = current_day_logins / average_day_logins
+      print(username, "logged in", login_ratio, "times as much as they do on an average day.")
+
+  analyze_logins("ejones", 9, 3)
+Output:
+  Current day login total for ejones is 9
+  Average logins per day for ejones is 3
+  ejones logged in 3.0 times as much as they do on an average day.
+Response:
+  This version displays three lines: the current day's login total, the user's
+  average daily logins, and the ratio message (ejones logged in 3.0 times as
+  much as they do on an average day.). Yes, the output varies for different
+  users because each call can pass a different username, current_day_logins,
+  and average_day_logins (changing both the text and the computed ratio).
+
+[TASK 7 & QUESTION 5]
+Code:
+  def analyze_logins(username, current_day_logins, average_day_logins):
+      print("Current day login total for", username, "is", current_day_logins)
+      print("Average logins per day for", username, "is", average_day_logins)
+      login_ratio = current_day_logins / average_day_logins
+      return login_ratio
+
+  login_analysis = analyze_logins("ejones", 9, 3)
+  print("ejones", "logged in", login_analysis, "times as much as they do on an average day.")
+Output:
+  Current day login total for ejones is 9
+  Average logins per day for ejones is 3
+  ejones logged in 3.0 times as much as they do on an average day.
+Response:
+  Earlier versions only printed messages inside the function and returned None,
+  so the calculated ratio could not be saved or reused outside the function.
+  Adding return login_ratio sends the computed value (3.0) back to the caller so
+  it can be stored in login_analysis and used in later statements or logic.
+
+[TASK 8]
+Code:
+  def analyze_logins(username, current_day_logins, average_day_logins):
+      print("Current day login total for", username, "is", current_day_logins)
+      print("Average logins per day for", username, "is", average_day_logins)
+      login_ratio = current_day_logins / average_day_logins
+      return login_ratio
+
+  login_analysis = analyze_logins("ejones", 9, 3)
+  if login_analysis >= 3:
+      print("Alert! This account has more login activity than normal.")
+Output:
+  Current day login total for ejones is 9
+  Average logins per day for ejones is 3
+  Alert! This account has more login activity than normal.
+
+[CONCLUSION]
+Response:
+  Built-in functions like sorted() and max() help quickly spot outliers and
+  peak activity in security data, while user-defined functions with parameters
+  make checks adaptable across different accounts and thresholds. Using a return
+  statement lets functions pass computed results back to the main script so
+  conditional statements can automate alerts when activity crosses a risk
+  threshold.
+================================================================================
