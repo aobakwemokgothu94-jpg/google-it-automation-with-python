@@ -1,0 +1,334 @@
+# Activity: Define and call a function
+
+A security automation Python lab notebook (`Activity_Define and call a function.ipynb`) from Coursera's *Automate Cybersecurity Tasks with Python* course. The notebook walks through defining and calling user-defined functions (`alert()` and `list_to_string()`), combining functions with `for` loops, and converting a list of approved usernames into a formatted string.
+
+---
+
+## Lab Overview & Scenario
+
+In security operations, analysts frequently reuse automation logic such as warning alerts and data-formatting routines. This lab covers:
+
+1. **Alert Automation (`alert()`)**: Defining a simple alert function, calling it after definition, and expanding it with a `for i in range(3):` loop to repeat security alerts.
+2. **Username List Conversion (`list_to_string()`)**: Working with an approved username list (`username_list`), printing items individually, concatenating strings via `+`, and adding a `", "` delimiter for readability.
+
+---
+
+## Notebook Walkthrough & Previews
+
+### Task 1 & Question 1 — Inspecting `alert()`
+* **Code:**
+  ```python
+  # Define a function named `alert()`
+  def alert():
+      print("Potential security issue. Investigate further.")
+Preview Response:
+
+This user-defined function creates a reusable block of code named alert() that prints the warning message "Potential security issue. Investigate further." when called. Defining the function by itself produces no output; calling alert() displays that message once in the output.   
+
+Task 2 & Question 2 — Calling alert()
+Code:
+
+Python
+# Define a function named `alert()`
+def alert():
+    print("Potential security issue. Investigate further.")
+
+# Call the `alert()` function
+alert()
+Preview Response:
+
+Putting the code in a function makes it reusable across your script without copying and pasting the same print statement repeatedly. It also keeps the code organized, easier to read, and easier to update in one place if the alert message needs to change later.   
+
+Task 3 & Question 3 — Repeating Alerts with a for Loop   
+Code:
+
+Python
+# Define a function named `alert()`
+def alert():
+    for i in range(3):
+        print("Potential security issue. Investigate further.")
+
+# Call the `alert()` function
+alert()
+Preview Response:
+
+Calling this version prints "Potential security issue. Investigate further." three times instead of once. The difference in definition is that the new alert() wraps the print() statement inside for i in range(3):, which repeats the body for each iteration (i taking values 0, 1, and 2).   
+
+Task 4 — Function Header for    list_to_string()
+Code:
+
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+Note: Running only the header without an indented body raises an IndentationError until the body is added in Task 5.
+
+Task 5 & Question 4 — Iterating Through username_list
+Code:
+
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+    # Store the list of approved usernames in a variable named `username_list`
+    username_list = ["elarson", "bmoreno", "tshah", "sgilmore", "eraab", "gesparza", "alevitsk", "wjaffrey"]
+
+    # Write a for loop that iterates through the elements of `username_list` and displays each element
+    for i in username_list:
+        print(i)
+
+# Call the `list_to_string()` function
+list_to_string()
+Sample Console Output:
+
+Plaintext
+elarson
+bmoreno
+tshah
+sgilmore
+eraab
+gesparza
+alevitsk
+wjaffrey
+Preview Response:
+
+Each username from username_list is printed on its own separate line in the same order as the list (elarson, bmoreno, tshah, and so on) because print(i) runs once per item in the loop.   
+
+Task 6 & Question 5 — String Concatenation with    +
+Code:
+
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+    # Store the list of approved usernames in a variable named `username_list`
+    username_list = ["elarson", "bmoreno", "tshah", "sgilmore", "eraab", "gesparza", "alevitsk", "wjaffrey"]
+
+    # Assign `sum_variable` to an empty string
+    sum_variable = ""
+
+    # Write a for loop that iterates through the elements of `username_list` and displays each element
+    for i in username_list:
+        sum_variable = sum_variable + i
+
+    # Display the value of `sum_variable`
+    print(sum_variable)
+
+# Call the `list_to_string()` function
+list_to_string()
+Sample Console Output:
+
+Plaintext
+elarsonbmorenotshahsgilmoreeraabgesparzaalevitskwjaffrey
+Preview Response:
+
+Instead of printing each username on a separate line, all eight usernames are combined into a single continuous string on one line (elarsonbmorenotshahsgilmoreeraabgesparzaalevitskwjaffrey) with no spaces or punctuation separating them.   
+
+Task 7 & Question 6 — Adding Delimiters (", ")   
+Code:
+
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+    # Store the list of approved usernames in a variable named `username_list`
+    username_list = ["elarson", "bmoreno", "tshah", "sgilmore", "eraab", "gesparza", "alevitsk", "wjaffrey"]
+
+    # Assign `sum_variable` to an empty string
+    sum_variable = ""
+
+    # Write a for loop that iterates through the elements of `username_list` and displays each element
+    for i in username_list:
+        sum_variable = sum_variable + i + ", "
+
+    # Display the value of `sum_variable`
+    print(sum_variable)
+
+# Call the `list_to_string()` function
+list_to_string()
+Sample Console Output:
+
+Plaintext
+elarson, bmoreno, tshah, sgilmore, eraab, gesparza, alevitsk, wjaffrey, 
+Preview Response:
+
+The output is much easier to read because each username is separated by a comma and a space (elarson, bmoreno, tshah, sgilmore, eraab, gesparza, alevitsk, wjaffrey, ). Notice that there is also a trailing comma and space at the very end because ", " is concatenated after every element in the loop, including the last one.   
+
+Conclusion   
+Preview Response:
+
+Defining functions with def lets you package repeatable logic—such as security alerts or formatting lists—so you can reuse it cleanly instead of duplicating code. Combining loops with string concatenation (+) turns a list of items into a single string, and adding delimiters like ", " improves readability when preparing data for logs or text files.   
+
+How to Run
+Open Activity_Define and call a function.ipynb in Jupyter Notebook, JupyterLab, or Coursera's lab environment.
+
+Ensure a Python 3 kernel is selected.
+
+Run each code cell sequentially from Task 1 through Task 7.
+
+
+---
+
+## Lab Preview (Rendered Inline)
+
+### Summary Table
+
+| Section | Key Concept | Status |
+| :--- | :--- | :--- |
+| Tasks 1–3 (Q1–Q3) | Defining and calling `alert()`; repeating output with `for i in range(3):` | Completed |
+| Tasks 4–7 (Q4–Q6) | Header, loop iteration, string concatenation (`+`), and `", "` delimiter in `list_to_string()` | Completed[cite: 3, 4, 5] |
+| Conclusion | Code reuse, readability, and data formatting for security logs/files | Completed |
+
+---
+
+### Tasks 1–3: Security Alert Function (`alert()`)
+
+#### Task 1 & Question 1 — Function Definition
+```python
+# Define a function named `alert()`
+def alert():
+  print("Potential security issue. Investigate further.")
+Question 1 Preview: This user-defined function creates a reusable block of code named alert() that prints the warning message "Potential security issue. Investigate further." when called. Defining the function by itself produces no output; calling alert() displays that message once in the output.   
+Activity_Define_and_Call_a_Function_Preview.pdf
+
+Task 2 & Question 2 — Calling alert()
+Python
+# Define a function named `alert()`
+def alert():
+  print("Potential security issue. Investigate further.")
+
+
+# Call the `alert()` function
+alert()
+Plaintext
+Potential security issue. Investigate further.
+Question 2 Preview: Putting the code in a function makes it reusable across your script without copying and pasting the same print statement repeatedly. It also keeps the code organized, easier to read, and easier to update in one place if the alert message needs to change later[cite: 3].   
+Activity_Define_and_Call_a_Function_Preview.pdf
+
+Task 3 & Question 3 — Repeating Alerts with a for Loop
+Python
+# Define a function named `alert()`
+def alert():
+  for i in range(3):
+    print("Potential security issue. Investigate further.")
+
+
+# Call the `alert()` function
+alert()
+Plaintext
+Potential security issue. Investigate further.
+Potential security issue. Investigate further.
+Potential security issue. Investigate further.
+Question 3 Preview: Calling this version prints "Potential security issue. Investigate further." three times instead of once. The difference in definition is that the new alert() wraps the print() statement inside for i in range(3):, which repeats the body for each iteration (i taking values 0, 1, and 2).   
+Activity_Define_and_Call_a_Function_Preview.pdf
+
+Tasks 4–7: Converting Usernames to a String (list_to_string())   
+Task 4 — Function Header   
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+Running only the function header without an indented body raises an IndentationError until the body is written in Task 5.   
+Activity_Define_and_Call_a_Function_Preview.pdf
+
+Task 5 & Question 4 — Printing Each Username in a Loop   
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+  # Store the list of approved usernames in a variable named `username_list`
+  username_list = [
+      "elarson",
+      "bmoreno",
+      "tshah",
+      "sgilmore",
+      "eraab",
+      "gesparza",
+      "alevitsk",
+      "wjaffrey",
+  ]
+
+  # Write a for loop that iterates through the elements of `username_list` and displays each element
+  for i in username_list:
+    print(i)
+
+
+# Call the `list_to_string()` function
+list_to_string()
+Plaintext
+elarson
+bmoreno
+tshah
+sgilmore
+eraab
+gesparza
+alevitsk
+wjaffrey
+Question 4 Preview: Each username from username_list is printed on its own separate line in the same order as the list (elarson, bmoreno, tshah, and so on) because print(i) runs once per item in the loop.   
+Activity_Define_and_Call_a_Function_Preview.pdf
+
+Task 6 & Question 5 — String Concatenation with +
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+  # Store the list of approved usernames in a variable named `username_list`
+  username_list = [
+      "elarson",
+      "bmoreno",
+      "tshah",
+      "sgilmore",
+      "eraab",
+      "gesparza",
+      "alevitsk",
+      "wjaffrey",
+  ]
+
+  # Assign `sum_variable` to an empty string
+  sum_variable = ""
+
+  # Write a for loop that iterates through the elements of `username_list` and displays each element
+  for i in username_list:
+    sum_variable = sum_variable + i
+
+  # Display the value of `sum_variable`
+  print(sum_variable)
+
+
+# Call the `list_to_string()` function
+list_to_string()
+Plaintext
+elarsonbmorenotshahsgilmoreeraabgesparzaalevitskwjaffrey
+Question 5 Preview: Instead of printing each username on a separate line, all eight usernames are combined into a single continuous string on one line (elarsonbmorenotshahsgilmoreeraabgesparzaalevitskwjaffrey) with no spaces or punctuation separating them.   
+Activity_Define_and_Call_a_Function_Preview.pdf
+
+Task 7 & Question 6 — Delimiting with Comma and Space (", ")   
+Python
+# Define a function named `list_to_string()`
+def list_to_string():
+  # Store the list of approved usernames in a variable named `username_list`
+  username_list = [
+      "elarson",
+      "bmoreno",
+      "tshah",
+      "sgilmore",
+      "eraab",
+      "gesparza",
+      "alevitsk",
+      "wjaffrey",
+  ]
+
+  # Assign `sum_variable` to an empty string
+  sum_variable = ""
+
+  # Write a for loop that iterates through the elements of `username_list` and displays each element
+  for i in username_list:
+    sum_variable = sum_variable + i + ", "
+
+  # Display the value of `sum_variable`
+  print(sum_variable)
+
+
+# Call the `list_to_string()` function
+list_to_string()
+Plaintext
+elarson, bmoreno, tshah, sgilmore, eraab, gesparza, alevitsk, wjaffrey, 
+Question 6 Preview: The output is much easier to read because each username is separated by a comma and a space (elarson, bmoreno, tshah, sgilmore, eraab, gesparza, alevitsk, wjaffrey, ). Notice that there is also a trailing comma and space at the very end because ", " is concatenated after every element in the loop, including the last one.   
+Activity_Define_and_Call_a_Function_Preview.pdf
+
+Conclusion   
+Key Takeaways Preview: Defining functions with def lets you package repeatable logic—such as security alerts or formatting lists—so you can reuse it cleanly instead of duplicating code. Combining loops with string concatenation (+) turns a list of items into a single string, and adding delimiters like ", " improves readability when preparing data for logs or text files[cite: 5].   
+Activity_Define_and_Call_a_Function_Preview.pdf
